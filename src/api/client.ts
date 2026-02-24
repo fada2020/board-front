@@ -5,7 +5,7 @@
 //  - 갱신 실패 시 로그아웃 처리
 // =============================================
 
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
+import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
 
 /** localStorage 키 상수 */
 export const TOKEN_KEYS = {
