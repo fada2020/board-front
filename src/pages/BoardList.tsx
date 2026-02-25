@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getPosts } from '../api/boardApi'
-import { PostSummary, Page } from '../types'
+import type { PostSummary, Page } from '../types'
 import PostCard from '../components/PostCard'
 import Pagination from '../components/Pagination'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -78,8 +78,8 @@ export default function BoardList() {
 
             {pageData && (
                 <Pagination
-                    currentPage={pageData.number}
-                    totalPages={pageData.totalPages}
+                    currentPage={pageData.page.number}
+                    totalPages={pageData.page.totalPages}
                     onPageChange={handlePageChange}
                 />
             )}

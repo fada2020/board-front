@@ -1,30 +1,29 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
-import { PostSummary } from '../types'
+import type { PostSummary } from '../types'
 
 interface PostCardProps {
-    post: PostSummary
+  post: PostSummary
 }
 
 export default function PostCard({ post }: PostCardProps) {
-    const dateStr = new Date(post.createdAt).toLocaleDateString()
+  const dateStr = new Date(post.createdAt).toLocaleDateString()
 
-    return (
-        <div className="post-card">
-            <Link to={`/board/${post.id}`} className="post-link">
-                <h3 className="post-title">
-                    {post.title}
-                    {post.hasAttachment && <span className="attachment-icon">📎</span>}
-                </h3>
-                <div className="post-meta">
-                    <span>👑 {post.authorName}</span>
-                    <span>📅 {dateStr}</span>
-                    <span>👁️ {post.viewCount}</span>
-                    <span>💬 {post.commentCount}</span>
-                </div>
-            </Link>
+  return (
+    <div className="post-card">
+      <Link to={`/board/${post.id}`} className="post-link">
+        <h3 className="post-title">
+          {post.title}
+          {post.hasAttachment && <span className="attachment-icon">📎</span>}
+        </h3>
+        <div className="post-meta">
+          <span>👑 {post.authorName}</span>
+          <span>📅 {dateStr}</span>
+          <span>👁️ {post.viewCount}</span>
+          <span>💬 {post.commentCount}</span>
+        </div>
+      </Link>
 
-            <style>{`
+      <style>{`
         .post-card {
           background: rgba(255, 255, 255, 0.05);
           backdrop-filter: blur(10px);
@@ -60,6 +59,6 @@ export default function PostCard({ post }: PostCardProps) {
           color: #a0aec0;
         }
       `}</style>
-        </div>
-    )
+    </div>
+  )
 }

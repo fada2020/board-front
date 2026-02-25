@@ -87,15 +87,15 @@ export interface CommentRequest {
     content: string
 }
 
-/** 페이지 응답 (Spring Boot Page<T> 형태) */
+/** 페이지 응답 (Spring Boot @EnableSpringDataWebSupport VIA_DTO 형태) */
 export interface Page<T> {
     content: T[]
-    totalElements: number
-    totalPages: number
-    size: number
-    number: number   // 현재 페이지 (0-indexed)
-    first: boolean
-    last: boolean
+    page: {
+        size: number
+        number: number       // 현재 페이지 (0-indexed)
+        totalElements: number
+        totalPages: number
+    }
 }
 
 /** API 에러 응답 */

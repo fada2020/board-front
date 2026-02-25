@@ -1,102 +1,158 @@
-# 🎉 Colorful Board (React + Spring Boot)
+# ⚛️ my-react-app - 게시판 프론트엔드
 
-본 프로젝트는 Vite 기반의 최신 React 생태계와 안정적인 Spring Boot 백엔드 서버를 연동하여 만든 **모던 풀스택 게시판 애플리케이션**입니다.
-
----
-
-## 💡 기획 의도 및 배경
-
-최근 웹 트렌드는 단순히 정보를 주고받는 것을 넘어, 유저에게 아름답고 직관적인 UI/UX(유저 경험)를 제공하는 것입니다. 
-이 프로젝트는 다음과 같은 핵심 기획 의도를 가지고 설계되었습니다:
-
-1. **글라스모피즘(Glassmorphism)과 그라디언트를 활용한 미적 통일성**
-   - 칙칙하고 정적인 게시판에서 벗어나, 반투명한 뒤 배경과 비비디한 그라데이션 포인트 컬러(보라, 분홍, 청록)를 사용하여 트렌디하고 생동감 있는 인터페이스를 제공합니다.
-2. **현대적인 JWT 기반 인증**
-   - 백엔드에 안전하게 API 요청을 보내기 위해 HTTP 인터셉터를 사용하여 `Authorization` 헤더를 자동 삽입합니다.
-   - 보안 강화를 위한 토큰 자동 갱신(Refresh Token) 메커니즘을 내장하였습니다.
-3. **사용자 편의성을 고려한 필수 부가 기능**
-   - 검색, 게시글 페이징, 첨부파일 다운로드, 댓글 등 실무에서 요구되는 게시판의 코어 기능을 충실히 구현했습니다.
-4. **유연한 CORS 해결**
-   - 프론트엔드 레벨(Vite Proxy)에서 `/api` 경로를 Spring Boot 타겟(`localhost:8080`)으로 프록싱함으로써 골치 아픈 CORS 에러를 원천 차단했습니다.
+Spring Boot 백엔드(`kotlin/demo`)와 연동되는 React 게시판 앱입니다.  
+TypeScript로 작성되어 타입 안전성을 보장합니다.
 
 ---
 
-## 🛠️ 기술 스택 (Tech Stack)
+## 📁 프로젝트 구조 및 각 파일의 역할
 
-### Frontend
-- **Framework**: `React 19` + `Vite` + `TypeScript`
-- **Routing**: `react-router-dom` (SPA 구현)
-- **HTTP Client**: `axios` (JWT 인터셉터 포함)
-- **Styling**: `Vanilla CSS` (CSS 변수, Flex/Grid, Glassmorphism 패러다임 적용)
-
-### Backend (제공된 환경)
-- **Framework**: `Spring Boot` (Port: 8080)
-- **API Architecture**: `RESTful API`
-- **Auth**: `JWT (JSON Web Token)` 기반 로그인
-
----
-
-## 📂 주요 폴더 구조 및 역할
-
-```text
+```
 src/
- ├── api/           # 서버 요청 담당 레이어
- │   ├── client.ts    - axios 생성 (baseUrl 설정) 및 JWT 자동 갱신 인터셉터 담당
- │   ├── authApi.ts   - 로그인, 회원가입 관련 API 
- │   ├── boardApi.ts  - 게시판 CRUD 및 페이징 검색 데이터 조회
- │   ├── commentApi.ts- 댓글 작성 및 조회
- │   └── fileApi.ts   - 파일 업로드 기능 및 Blob 다운로드 트리거 역할
- │
- ├── components/    # 페이지 간 재사용되는 컴포넌트 묶음
- │    ├── Header.tsx        - 네비게이션 및 로그인 여부 확인
- │    ├── PostCard.tsx      - 목록 내 게시물 아이템 표시 모듈
- │    ├── CommentSection.tsx- 특정 게시물의 댓글 목록 ও 입력 폼
- │    ├── Modal.tsx         - 공통 알림/확인 모달 창
- │    └── ...               - 페이지네이션 및 스피너
- │
- ├── context/
- │   └── AuthContext.tsx  # 로그인 User 상태 및 토큰 전역 관리 (Context API)
- │
- ├── pages/         # 실질적으로 라우팅되는 화면 뷰 레이어
- │   ├── Login/Register - 인증 관련 화면
- │   ├── BoardList      - 그리드 및 리스트를 포함한 게시판 목록 (검색 지원)
- │   ├── BoardDetail    - 상세보기, 첨부파일 렌더링
- │   └── BoardWrite     - 신규 작성 혹은 수정 화면
- │
- ├── types/
- │   └── index.ts     # 백엔드 API 명세와 일치하는 DTO 인터페이스 총괄 파일
- │
- ├── App.tsx          # react-router 경로 설정 및 Private Route 보호 구성
- └── index.css        # 전역 디자인 시스템 변수 지정 (폰트 설정)
+│
+├── main.tsx                    ← React 앱의 시작점 (index.html에 주입)
+├── App.tsx                     ← 라우팅 설정 (URL별로 어떤 페이지를 보여줄지)
+│
+├── api/                        ← 백엔드 API 호출 함수들
+│   ├── client.ts               ← axios 클라이언트 설정 (JWT 자동 첨부, 토큰 갱신)
+│   ├── authApi.ts              ← 로그인·회원가입·토큰갱신 API 호출
+│   ├── boardApi.ts             ← 게시글 CRUD API 호출
+│   ├── commentApi.ts           ← 댓글 CRUD API 호출
+│   └── fileApi.ts              ← 파일 업로드·다운로드 API 호출
+│
+├── context/
+│   └── AuthContext.tsx         ← 전역 로그인 상태 관리 (useAuth 훅 제공)
+│
+├── types/
+│   └── index.ts                ← TypeScript 타입 정의 (API 응답 형태)
+│
+├── pages/                      ← 각 URL에 해당하는 페이지 컴포넌트
+│   ├── LoginPage.tsx           ← /login 페이지 (세션 만료 메시지 포함)
+│   ├── RegisterPage.tsx        ← /register 페이지
+│   ├── BoardList.tsx           ← /board 페이지 (목록 + 검색 + 페이지네이션)
+│   ├── BoardDetail.tsx         ← /board/:id 페이지 (상세 + 댓글)
+│   └── BoardWrite.tsx          ← /board/write & /board/:id/edit 페이지
+│
+└── components/                 ← 여러 페이지에서 재사용하는 UI 컴포넌트
+    ├── Header.tsx              ← 상단 네비게이션 바
+    ├── PostCard.tsx            ← 게시글 목록의 개별 카드
+    ├── CommentSection.tsx      ← 댓글 목록 + 작성 폼
+    ├── Pagination.tsx          ← 페이지 이동 버튼
+    └── LoadingSpinner.tsx      ← 로딩 중 표시
 ```
 
 ---
 
-## 🚀 실행 및 설치 방법
+## 🔄 전체 데이터 흐름
 
-### 1. 프론트엔드 환경 설정
-터미널에서 아래 명령을 실행하여 프로젝트를 세팅합니다.
+```
+사용자 액션 (예: 로그인 버튼 클릭)
+      │
+      ▼
+Page 컴포넌트 (LoginPage.tsx)
+  - 폼 데이터를 수집하고 API 함수 호출
+      │
+      ▼
+AuthContext.login()
+  - authApi.ts의 login() 함수 호출
+      │
+      ▼
+api/authApi.ts → api/client.ts (axios)
+  - 자동으로 JWT 헤더 첨부
+  - GET /api가 → http://localhost:8080/api 로 전달됨 (Vite 프록시)
+      │
+      ▼
+Spring Boot 서버 응답
+  - { accessToken, refreshToken, user }
+      │
+      ▼
+AuthContext 상태 업데이트
+  - localStorage에 토큰 저장
+  - user 상태가 바뀌면 → 모든 컴포넌트에 즉시 반영
+      │
+      ▼
+App.tsx 라우터 → /board 페이지로 이동
+```
+
+---
+
+## 🔑 JWT 토큰 자동 관리 흐름
+
+```
+모든 API 요청 전:
+  client.ts 요청 인터셉터 → localStorage에서 accessToken 읽어 헤더에 추가
+
+API 응답이 401(인증 실패)이면:
+  client.ts 응답 인터셉터 →
+    1. localStorage의 refreshToken으로 새 accessToken 요청
+    2. 성공: 새 토큰으로 원래 요청 재시도
+    3. 실패: localStorage 초기화 → /login?expired=true 로 이동
+
+/login?expired=true 접속 시:
+  LoginPage.tsx → "⏰ 세션이 만료되었습니다" 주황색 배너 표시
+```
+
+---
+
+## 🗺️ 페이지별 라우팅
+
+| URL | 컴포넌트 | 로그인 필요 | 설명 |
+|-----|---------|-----------|------|
+| `/` | - | ❌ | `/board`로 자동 이동 |
+| `/login` | LoginPage | ❌ | 로그인 페이지 |
+| `/register` | RegisterPage | ❌ | 회원가입 페이지 |
+| `/board` | BoardList | ❌ | 게시글 목록 |
+| `/board/:id` | BoardDetail | ❌ | 게시글 상세 |
+| `/board/write` | BoardWrite | ✅ | 게시글 작성 |
+| `/board/:id/edit` | BoardWrite | ✅ | 게시글 수정 |
+
+---
+
+## 🛠️ 실행 방법
 
 ```bash
-# 1. 패키지 설치
+# 1. 프로젝트 디렉토리로 이동
+cd /Volumes/외장하드/project/my-react-app
+
+# 2. 의존성 설치 (처음 한 번만)
 npm install
 
-# 2. 로컬 개발 서버 실행
+# 3. 개발 서버 실행
 npm run dev
+
+# http://localhost:5173 에서 앱이 열립니다
+# (5173 포트가 사용 중이면 5174로 자동 변경)
 ```
 
-### 2. 백엔드 실행 (전제 조건)
-- Spring Boot 애플리케이션이 `http://localhost:8080` 포트로 띄워져 있어야 합니다.
-
-### 3. 접속
-브라우저에서 `http://localhost:5173` 으로 접속합니다. 
-(접속 시 자동으로 로그인 페이지 또는 대시보드 화면으로 안내됩니다)
+> ⚠️ React 앱을 사용하려면 Spring Boot 서버(8080 포트)도 함께 실행해야 합니다.
 
 ---
 
-## 📝 상세 기능 및 한글 주석 지원
+## ⚙️ 기술 스택
 
-모든 코드베이스(`src` 하위의 `.ts(x)`)에는 유지보수 목적으로 상세한 한글 주석이 추가되어 있습니다.
-- **인터셉터 로직 (`client.ts`)**: 401 에러를 만났을 때 로컬 스토리지에 있는 refreshToken을 꺼내 새 토큰을 요청하는 과정이 주석 처리됨.
-- **라우트 가드 (`App.tsx`)**: PrivateRoute를 사용하여 인증되지 않은 사용자를 리다이렉트시키는 흐름 명시.
-- **컴포넌트 설계 (`Pagination`, `FileUpload`)**: 직관적으로 사용 가능하도록 Props 설명을 명확하게 기입했습니다.
+| 기술 | 역할 |
+|------|------|
+| React 18 | UI 라이브러리 |
+| TypeScript | JavaScript에 타입을 추가한 언어 |
+| Vite | 빠른 개발 서버 + 빌드 도구 |
+| React Router | URL에 따라 다른 페이지 표시 |
+| axios | HTTP 요청 라이브러리 |
+| CSS (Vanilla) | 스타일링 |
+
+---
+
+## 🔗 Vite 프록시 설정 (vite.config.ts)
+
+```ts
+// '/api'로 시작하는 요청을 자동으로 localhost:8080으로 전달
+// → CORS 문제 없이 개발 가능
+proxy: {
+  '/api': {
+    target: 'http://localhost:8080',
+    changeOrigin: true,
+  }
+}
+```
+
+이 설정 덕분에 React 코드에서 `axios.get('/api/posts')`를 호출하면  
+실제로는 `http://localhost:8080/api/posts`로 요청이 전달됩니다.

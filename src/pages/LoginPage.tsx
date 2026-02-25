@@ -10,6 +10,9 @@ export default function LoginPage() {
     const { login } = useAuth()
     const navigate = useNavigate()
 
+    // 세션 만료로 리디렉트된 경우 감지
+    const isExpired = new URLSearchParams(window.location.search).get('expired') === 'true'
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setErrorMsg('')
@@ -27,6 +30,11 @@ export default function LoginPage() {
                 <h2>로그인</h2>
                 <p className="auth-subtitle">멋진 게시판에 다시 오신 것을 환영합니다! 🎉</p>
 
+                {isExpired && (
+                    <div className="auth-error" style={{ background: 'rgba(255,165,0,0.15)', borderColor: '#e67e22', color: '#e67e22' }}>
+                        ⏰ 세션이 만료되었습니다. 다시 로그인해주세요.
+                    </div>
+                )}
                 {errorMsg && <div className="auth-error">{errorMsg}</div>}
 
                 <form onSubmit={handleSubmit} className="auth-form">
